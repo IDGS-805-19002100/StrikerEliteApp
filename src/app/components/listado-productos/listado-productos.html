@@ -1,0 +1,57 @@
+<app-buscador (alBuscar)="actualizarBusqueda($event)"></app-buscador>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+
+  <!-- BOTONES DE CATEGORÍA (Verdes) -->
+  <div style="margin: 20px 0 40px 0; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+    <button
+      (click)="seleccionarCategoria(0)"
+      [style.background-color]="categoriaSeleccionada === 0 ? '#198754' : '#fff'"
+      [style.color]="categoriaSeleccionada === 0 ? '#fff' : '#198754'"
+      [style.border]="categoriaSeleccionada === 0 ? '2px solid #198754' : '2px solid #ccc'"
+      style="padding: 10px 24px; cursor: pointer; font-weight: bold; border-radius: 25px; transition: all 0.2s;">
+      Todas
+    </button>
+
+    <button
+      *ngFor="let cat of categorias"
+      (click)="seleccionarCategoria(cat.categoryId)"
+      [style.background-color]="categoriaSeleccionada === cat.categoryId ? '#198754' : '#fff'"
+      [style.color]="categoriaSeleccionada === cat.categoryId ? '#fff' : '#198754'"
+      [style.border]="categoriaSeleccionada === cat.categoryId ? '2px solid #198754' : '2px solid #ccc'"
+      style="padding: 10px 24px; cursor: pointer; font-weight: bold; border-radius: 25px; transition: all 0.2s;">
+      {{ cat.name }}
+    </button>
+  </div>
+
+  <!-- TARJETAS DE PRODUCTOS (Modernas con sombra suave) -->
+  <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; margin-bottom: 50px;">
+
+    <div *ngFor="let p of productosFiltrados" style="border: 1px solid #eaeaea; padding: 20px; width: 270px; text-align: center; background: white; border-radius: 12px; box-shadow: 0 6px 15px rgba(0,0,0,0.06); transition: transform 0.2s; display: flex; flex-direction: column; justify-content: space-between;">
+
+      <div>
+        <div style="width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 15px;">
+          <img [src]="p.imageUrl" alt="{{p.name}}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+        </div>
+
+        <h3 style="margin: 10px 0; font-size: 17px; min-height: 48px; display: flex; align-items: center; justify-content: center; color: #222;">
+          {{ p.name }}
+        </h3>
+
+        <p style="font-weight: 900; font-size: 18px; color: #198754; margin: 10px 0;">
+          ${{ p.price }}
+        </p>
+
+        <p style="font-size: 14px; color: #666; text-align: justify; margin: 10px 0; line-height: 1.5; min-height: 60px; overflow: hidden;">
+          {{ p.description }}
+        </p>
+      </div>
+
+    </div>
+
+    <div *ngIf="productosFiltrados.length === 0" style="text-align: center; width: 100%; padding: 50px 0; font-size: 18px; color: #888;">
+      No se encontraron productos que coincidan con la búsqueda.
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,14 @@
+<div style="background-color: #198754; color: white; padding: 25px 20px; text-align: center; border-bottom: 4px solid #146c43; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+  <h1 style="margin: 0 0 20px 0; font-size: 38px; font-weight: 800; letter-spacing: 1px; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">
+    Striker Elite
+  </h1>
+
+  <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+    <a routerLink="/inicio" style="text-decoration: none; color: #198754; background-color: white; padding: 10px 25px; border-radius: 30px; font-weight: bold; transition: all 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.15); cursor: pointer;">Inicio</a>
+
+    <a routerLink="/productos" style="text-decoration: none; color: #198754; background-color: white; padding: 10px 25px; border-radius: 30px; font-weight: bold; transition: all 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.15); cursor: pointer;">Productos</a>
+
+    <!-- Aquí aplicamos la nueva función al hacer clic -->
+    <a (click)="irAContacto($event)" style="text-decoration: none; color: #198754; background-color: white; padding: 10px 25px; border-radius: 30px; font-weight: bold; transition: all 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.15); cursor: pointer;">Contacto</a>
+  </div>
+</div>
